@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily AI News</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    article { border-bottom: 1px solid #ddd; padding: 1rem 0; }
+    .meta { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Daily AI News</h1>
+  <div id="feed">Loading...</div>
+  <script>
+    fetch('news.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(items => {
+        document.getElementById('feed').innerHTML = items.map(i => `
+          <article>
+            <h2><a href="${i.url}" target="_blank" rel="noopener">${i.title}</a></h2>
+            <div class="meta">${i.date} · ${i.source}</div>
+            <p>${i.summary}</p>
+          </article>
+        `).join('') || '<p>No news yet.</p>';
+      });
+  </script>
+</body>
+</html>
