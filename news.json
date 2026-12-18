@@ -1,6 +1,27 @@
 [
   {
     "date": "2026-12-18",
+    "title": "What XPeng's Hong Kong AI Hub Means For Shareholders",
+    "summary": "XPeng has officially established its largest international R&D centre outside mainland China at Hong Kong Science Park. The facility focuses on robotics, general purpose intelligence, and Physical AI for smart electric vehicles.",
+    "url": "https://simplywall.st/stocks/us/automobiles/nyse-xpev/xpeng/news/what-xpeng-xpevs-hong-kong-ai-hub-means-for-shareholders",
+    "source": "Simply Wall St"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "HKPC Announces Findings of Hong Kong Enterprise Cybersecurity Landscape Study on AI",
+    "summary": "The Hong Kong Productivity Council (HKPC) released its thematic study on enterprise cybersecurity and cloud services. The report identifies key governance gaps as organizations navigate rapid AI adoption and cyber threat landscapes.",
+    "url": "https://www.media-outreach.com/news/hong-kong/2026/12/18/509035/hkpc-announces-findings-of-the-hong-kong-enterprise-cybersecurity-landscape-2026-thematic-study-on-third-party-and-cloud-services-study-reveals-six-key-gaps-in-third-party-and-cloud-security-gov/",
+    "source": "Media OutReach"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Hong Kong Proposes AI Disclosure and Human Oversight Rules for TV Broadcasters",
+    "summary": "Hong Kong's Communications Authority has opened a public consultation proposing AI disclosure, human oversight, and restrictions on synthetic footage in television broadcasting. The consultation paper holds broadcasters accountable for AI-assisted material through January 16, 2027.",
+    "url": "https://casrai.org/news/hong-kong-ai-broadcasting-consultation-2026",
+    "source": "CASRAI"
+  },
+  {
+    "date": "2026-12-18",
     "title": "Google DeepMind Releases EmbeddingGemma for Biomedicine",
     "summary": "Google DeepMind has released EmbeddingGemma for Biomedicine, an open 740M-parameter embedding model with 440M active parameters. It maps medical images, clinical text, and single-cell data into a unified space, outperforming MedSigLIP on 26 of 27 benchmark tasks.",
     "url": "https://www.marktechpost.com/2026/12/18/google-deepmind-embeddinggemma-for-biomedicine-open-medical-embedding-model/",
