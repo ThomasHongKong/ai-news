@@ -1,1 +1,58 @@
-[]
+[
+  {
+    "date": "2026-12-18",
+    "title": "Google DeepMind Releases EmbeddingGemma for Biomedicine",
+    "summary": "Google DeepMind has released EmbeddingGemma for Biomedicine, an open 740M-parameter embedding model with 440M active parameters. It maps medical images, clinical text, and single-cell data into a unified space, outperforming MedSigLIP on 26 of 27 benchmark tasks.",
+    "url": "https://www.marktechpost.com/2026/12/18/google-deepmind-embeddinggemma-for-biomedicine-open-medical-embedding-model/",
+    "source": "MarkTechPost"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Anthropic Offers $100M in Grants to Test Claude's Biology Hypotheses",
+    "summary": "Anthropic says its Claude AI agents have generated tens of thousands of potential discoveries in biology. The company is offering up to $100 million in grants to encourage human scientists to experimentally validate Claude's conjectures in the real world.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+    "source": "The Verge AI"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Mistral AI Releases Mistral 5 Flash and Nano Open-Weight MoE Models",
+    "summary": "Mistral AI has released Mistral 5 Flash (422B total, 24B active parameters) and Mistral 5 Nano (95B total, 6.7B active parameters) as open-weight Mixture-of-Experts previews. Both models support a 1M-token context window and were co-pretrained with NVIDIA.",
+    "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
+    "source": "MarkTechPost"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "OpenAI Introduces GPT-Live-1.2 with Full-Duplex Video",
+    "summary": "OpenAI has launched GPT-Live-1.2, bringing full-duplex video capabilities to both ChatGPT and the OpenAI API. The model can continuously see what users share while listening and responding in real time.",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2",
+    "source": "OpenAI News"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "CopilotKit Releases OpenBot, an Open-Source Enterprise Agent Workspace",
+    "summary": "CopilotKit has released OpenBot, an open-source, white-labelable agent workspace where each bot operates inside its own sandboxed computer. Teams can self-host the platform on Kubernetes and integrate their own LangChain, ADK, or Mastra agents.",
+    "url": "https://www.marktechpost.com/2026/12/17/copilotkit-openbot-open-source-grok-bot-alternative/",
+    "source": "MarkTechPost"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Meta's Louisiana AI Data Center Tests Congress' New Permitting Law",
+    "summary": "Local utility Entergy plans to build seven new gas-fired power plants to supply Meta's planned AI data center in rural Louisiana. The project is emerging as an early test of Congress' new permitting law and raises concerns over higher electricity bills for nearby residents.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+    "source": "The Verge AI"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Viral Clips Show GPT-6.3 Astra Used for Surveillance-Style Tasks",
+    "summary": "Viral demonstrations of OpenAI's new flagship GPT-6.3 Astra model show it guessing PINs, reading lips, reconstructing shredded documents, and deciphering handwriting from pen movements. The wave of clips has sparked debate over the privacy implications of frontier multimodal capabilities.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+    "source": "The Verge AI"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Claude Desktop Adds Quick Write Beta for System-Wide AI Dictation",
+    "summary": "Anthropic has introduced a Quick Write beta feature in the Claude desktop app for Windows, Mac, and Linux. Once enabled, users can speak to have Claude type dictated text directly into other apps and websites without copy-pasting.",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+    "source": "The Verge AI"
+  }
+]
