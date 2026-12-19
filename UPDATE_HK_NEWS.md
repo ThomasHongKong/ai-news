@@ -1,10 +1,10 @@
-# Daily Global Tech & Financial News Update Instructions (Remote Agent)
+# Hourly Hong Kong News Update Instructions (Remote Agent)
 
-This is the dedicated Markdown instruction file executed once daily by **Antigravity Automation** using a **Remote Agent** (no local PC required).
+This is the dedicated Markdown instruction file executed every hour by **Antigravity Automation** using a **Remote Agent** (no local PC required).
 
 ## Goal
 
-Collect recent **global technology and financial news** from the last 24 hours, produce concise Traditional Chinese summaries and a daily executive digest, merge into `news.json` (keeping the latest 40 items), and push updates directly to **GitHub Pages** via the **GitHub Contents REST API**.
+Collect recent **Hong Kong Chinese news** from the last 1–2 hours, produce concise Traditional Chinese summaries and an hourly executive digest, merge into `news.json` (keeping the latest 40 items), and push updates directly to **GitHub Pages** via the **GitHub Contents REST API**.
 
 ## Target Repository
 
@@ -30,23 +30,21 @@ Collect recent **global technology and financial news** from the last 24 hours, 
    - Support both the enriched schema (`{ updated_at, timezone, summarizer, digest, topics, items }`) and the legacy array format (`[...]`).
    - If the response is `404`, start with an empty item list and omit `sha` when creating the file.
 
-2. **Fetch recent global tech & financial RSS/Atom feeds (last 24 hours)**
-   - **Global Finance (`財經`)**
-     - CNBC Finance: `https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664`
-     - CNBC Investing: `https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069`
-     - MarketWatch Top Stories: `https://feeds.marketwatch.com/marketwatch/topstories/`
-     - BBC Business: `https://feeds.bbci.co.uk/news/business/rss.xml`
-   - **Global Tech (`科技`)**
-     - TechCrunch: `https://techcrunch.com/feed/`
-     - The Verge: `https://www.theverge.com/rss/index.xml`
-     - Ars Technica: `https://feeds.arstechnica.com/arstechnica/index`
-     - Wired: `https://www.wired.com/feed/rss`
+2. **Fetch recent Hong Kong Chinese RSS/Atom feeds (last 1–2 hours)**
+   - RTHK 即時本地新聞 (`港聞`): `https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml`
+   - RTHK 即時財經新聞 (`財經`): `https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml`
+   - RTHK 即時大中華新聞 (`大中華`): `https://rthk.hk/rthk/news/rss/c_expressnews_greaterchina.xml`
+   - RTHK 即時國際新聞 (`國際`): `https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml`
+   - Yahoo 香港新聞 (`港聞`): `https://hk.news.yahoo.com/rss/hong-kong`
+   - 香港政府新聞公報 (`政務`): `https://www.info.gov.hk/gia/rss/general_zh.xml`
+   - UNWIRE.HK (`科技`): `https://feeds.feedburner.com/unwirelife/`
+
+   > **Timestamp Note (`Yahoo 香港新聞`)**: Yahoo HK RSS `pubDate` values emit UTC clock times mislabeled with `+0800`. Treat the clock time as UTC and convert to `Asia/Hong_Kong` (`+8h`), or cross-check against each article's `datePublished` UTC timestamp before filtering by recency or writing `date`.
 
 3. **Clean & Deduplicate**
-   - Strip HTML tags, decode HTML entities, and remove boilerplate promo text.
-   - Convert all publication timestamps accurately to `Asia/Hong_Kong` (HKT, UTC+8).
+   - Strip HTML tags, decode HTML entities (e.g., `&mdash;`, `&nbsp;`), and remove broadcaster boilerplate (e.g., `電台及電視台當值宣布員注意`, `請立即播出下列特別報告`).
    - Skip duplicates already in `news.json` by normalized `url` or `title`.
-   - Select up to **12** of the most important new global tech and financial stories (aim for a balanced mix of `科技` and `財經`).
+   - Select up to **12** of the most important new Hong Kong stories.
    - **If there are zero new stories, stop and make no commit.**
 
 4. **Summarize in Traditional Chinese (Hong Kong phrasing)**
@@ -55,13 +53,13 @@ Collect recent **global technology and financial news** from the last 24 hours, 
      - `title`: concise Traditional Chinese headline
      - `summary`: 2 concise Traditional Chinese sentences summarizing the key facts
      - `url`: direct article link from the feed
-     - `source`: publication name (e.g., `CNBC Finance`, `MarketWatch`, `BBC Business`, `TechCrunch`, `The Verge`, `Ars Technica`, `Wired`)
-     - `category`: `科技` or `財經`
+     - `source`: publication name
+     - `category`: one of `港聞`, `財經`, `政務`, `科技`, `大中華`, `國際`
    - Refresh the top-level fields:
      - `updated_at`: current `"YYYY-MM-DD HH:MM"` (`Asia/Hong_Kong`)
      - `timezone`: `"Asia/Hong_Kong"`
      - `summarizer`: `"Antigravity Remote Agent"`
-     - `digest`: 2–3 sentence Traditional Chinese executive briefing of the past 24 hours' top global tech & financial stories
+     - `digest`: 2–3 sentence Traditional Chinese executive briefing of the past hour's top stories
      - `topics`: 3–5 concise Traditional Chinese topic tags
 
 5. **Merge, Sort, Trim & Validate**
@@ -78,7 +76,7 @@ Collect recent **global technology and financial news** from the last 24 hours, 
    - JSON request body:
      ```json
      {
-       "message": "Update global tech and finance news YYYY-MM-DD HH:MM",
+       "message": "Update Hong Kong Chinese news YYYY-MM-DD HH:MM",
        "content": "<base64-encoded UTF-8 news.json>",
        "sha": "<current file sha from Step 1>",
        "branch": "main"

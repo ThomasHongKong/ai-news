@@ -1,33 +1,29 @@
-# 全球科技與財經每日新聞 · Global Tech & Finance Daily
+# 香港即時新聞 · HK Hourly Pulse
 
-An agent-based static website hosted on **GitHub Pages** that summarizes daily **global technology and financial news** (in Traditional Chinese) and automatically pushes updates once a day via the **GitHub Contents REST API**.
+An agent-based static website hosted on **GitHub Pages** that summarizes hourly **Hong Kong Chinese news** and automatically pushes updates every hour via the **GitHub Contents REST API**.
 
 The entire workflow runs via **Antigravity Automation** using a **Remote Agent** (no local PC required) executing the dedicated Markdown instruction file [`UPDATE_HK_NEWS.md`](UPDATE_HK_NEWS.md).
 
 ## Sources
 
-### Global Finance (`財經`)
-- CNBC Finance
-- CNBC Investing
-- MarketWatch Top Stories
-- BBC Business
-
-### Global Tech (`科技`)
-- TechCrunch
-- The Verge
-- Ars Technica
-- Wired
+- RTHK 即時本地新聞 (`港聞`)
+- RTHK 即時財經新聞 (`財經`)
+- RTHK 即時大中華新聞 (`大中華`)
+- RTHK 即時國際新聞 (`國際`)
+- Yahoo 香港新聞 (`港聞`, with UTC-to-HKT timestamp fix)
+- 香港政府新聞公報 (`政務`)
+- UNWIRE.HK (`科技`)
 
 ## Architecture
 
 ```
-Antigravity Automation (Remote Agent · Daily, e.g. CRON_TZ=Asia/Hong_Kong 0 8 * * *)
+Antigravity Automation (Remote Agent · CRON_TZ=Asia/Hong_Kong 0 * * * *)
         │
         ▼ executes
 UPDATE_HK_NEWS.md                     ← Dedicated Markdown instruction file
         │
         ├── GET  /repos/ThomasHongKong/ai-news/contents/news.json
-        ├── Fetch 8 global tech & finance RSS feeds (last 24h) + clean + deduplicate + summarize
+        ├── Fetch 7 HK Chinese RSS feeds (last 1–2h) + clean + deduplicate + summarize
         └── PUT  /repos/ThomasHongKong/ai-news/contents/news.json
         │
         ▼ auto-deploys
@@ -38,7 +34,7 @@ GitHub Pages (`index.html`, `styles.css`, `app.js`, `news.json`)
 
 1. Commit and push these files to the `main` branch of `ThomasHongKong/ai-news`.
 2. In **Settings → Pages**, deploy from branch `main` / `/ (root)`.
-3. Update your Antigravity Remote Agent Automation schedule from **hourly** to **daily** (e.g., `CRON_TZ=Asia/Hong_Kong 0 8 * * *`). It continues executing `UPDATE_HK_NEWS.md` with `GITHUB_TOKEN` (`Contents: Read and write`).
+3. Ensure your Antigravity Remote Agent Automation runs hourly (`CRON_TZ=Asia/Hong_Kong 0 * * * *`), executes `UPDATE_HK_NEWS.md`, and has `GITHUB_TOKEN` (`Contents: Read and write`).
 
 ## Local Testing (Optional)
 

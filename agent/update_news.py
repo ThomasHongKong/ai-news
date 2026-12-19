@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency helper for the Daily Global Tech & Finance News Remote Agent.
+"""Zero-dependency helper for the Hourly Hong Kong News Remote Agent.
 
 Fetches Hong Kong Chinese RSS/Atom feeds, cleans HTML and broadcaster boilerplate,
 deduplicates against `news.json`, refreshes the hourly digest/topics, and pushes
@@ -28,34 +28,22 @@ HK_TZ = timezone(timedelta(hours=8))
 USER_AGENT = "HKHourlyPulseAgent/1.0 (+https://github.com/ThomasHongKong/ai-news)"
 MAX_ITEMS = 40
 MAX_NEW_PER_RUN = 12
-DEFAULT_WINDOW_HOURS = 24
-FALLBACK_WINDOW_HOURS = 48
+DEFAULT_WINDOW_HOURS = 2
+FALLBACK_WINDOW_HOURS = 12
 
 FEEDS: list[dict[str, str]] = [
+    {"source": "RTHK 即時本地新聞", "category": "港聞", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"},
+    {"source": "RTHK 即時財經新聞", "category": "財經", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml"},
+    {"source": "RTHK 即時大中華新聞", "category": "大中華", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_greaterchina.xml"},
+    {"source": "RTHK 即時國際新聞", "category": "國際", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cinternational.xml"},
     {
-        "source": "CNBC Finance",
-        "category": "財經",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+        "source": "Yahoo 香港新聞",
+        "category": "港聞",
+        "url": "https://hk.news.yahoo.com/rss/hong-kong",
+        "tz_fix": "yahoo_utc_as_hkt",
     },
-    {
-        "source": "CNBC Investing",
-        "category": "財經",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
-    },
-    {
-        "source": "MarketWatch",
-        "category": "財經",
-        "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
-    },
-    {
-        "source": "BBC Business",
-        "category": "財經",
-        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
-    },
-    {"source": "TechCrunch", "category": "科技", "url": "https://techcrunch.com/feed/"},
-    {"source": "The Verge", "category": "科技", "url": "https://www.theverge.com/rss/index.xml"},
-    {"source": "Ars Technica", "category": "科技", "url": "https://feeds.arstechnica.com/arstechnica/index"},
-    {"source": "Wired", "category": "科技", "url": "https://www.wired.com/feed/rss"},
+    {"source": "香港政府新聞公報", "category": "政務", "url": "https://www.info.gov.hk/gia/rss/general_zh.xml"},
+    {"source": "UNWIRE.HK", "category": "科技", "url": "https://feeds.feedburner.com/unwirelife/"},
 ]
 
 BOILERPLATE_PATTERNS = [
@@ -67,11 +55,11 @@ BOILERPLATE_PATTERNS = [
 ]
 
 TOPIC_KEYWORDS = [
-    "AI", "人工智能", "OpenAI", "Google", "Apple", "Microsoft", "Meta", "Amazon",
-    "Nvidia", "Tesla", "半導體", "晶片", "科技", "雲端", "網絡安全", "Crypto",
-    "比特幣", "加密貨幣", "美股", "納指", "標普", "道指", "股市", "聯儲局", "Fed",
-    "減息", "加息", "通脹", "債市", "原油", "黃金", "匯率", "美元", "財報",
-    "併購", "IPO", "經濟", "關稅", "貿易",
+    "天氣", "寒冷", "天文台", "醫管局", "醫院", "衞生署", "私隱", "數據", "科研",
+    "長者", "社署", "勞工處", "交通", "港鐵", "股市", "恒指", "樓市", "經濟",
+    "財經", "財政", "政府", "立法會", "警方", "防火", "消防", "教育", "人工智能",
+    "AI", "科技", "數碼", "Cyberport", "HKSTP", "大灣區", "旅遊", "消費", "航空",
+    "機場", "就業", "通脹", "利率",
 ]
 
 
@@ -116,13 +104,10 @@ def truncate_sentences(text: str, max_sentences: int = 2, max_chars: int = 160) 
     return summary
 
 
-def parse_pub_date(raw: str | None, tz_fix: str | None = None) -> datetime | None:
+def parse_pub_date(raw: str | None) -> datetime | None:
     if not raw:
         return None
     raw = raw.strip()
-    if tz_fix == "yahoo_utc_as_hkt":
-        # Yahoo HK RSS emits UTC clock times mislabeled with +0800; interpret as UTC.
-        raw = re.sub(r"\s*[+-]0800\s*$", " +0000", raw)
     try:
         dt = email.utils.parsedate_to_datetime(raw)
         if dt.tzinfo is None:
@@ -134,7 +119,7 @@ def parse_pub_date(raw: str | None, tz_fix: str | None = None) -> datetime | Non
         try:
             dt = datetime.strptime(raw.replace("Z", "+0000"), fmt)
             if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc if tz_fix == "yahoo_utc_as_hkt" else HK_TZ)
+                dt = dt.replace(tzinfo=HK_TZ)
             return dt.astimezone(HK_TZ)
         except Exception:
             continue
@@ -165,7 +150,7 @@ def parse_feed(xml_bytes: bytes, feed_meta: dict[str, str]) -> list[dict[str, An
                 pub_raw = ctext
         if not title or not link:
             continue
-        dt = parse_pub_date(pub_raw, tz_fix=feed_meta.get("tz_fix"))
+        dt = parse_pub_date(pub_raw)
         items.append(
             {
                 "dt": dt,
@@ -189,9 +174,17 @@ def normalize_title(title: str) -> str:
 
 
 def infer_category(source: str) -> str:
-    if any(k in source.upper() for k in ("CNBC", "MARKETWATCH", "BBC", "FINANCE", "財經", "經濟")):
+    if any(k in source for k in ("財經", "經濟", "Finance")):
         return "財經"
-    return "科技"
+    if "大中華" in source:
+        return "大中華"
+    if "國際" in source:
+        return "國際"
+    if any(k in source for k in ("政府", "新聞公報")):
+        return "政務"
+    if any(k in source.upper() for k in ("UNWIRE", "TECH", "科技")):
+        return "科技"
+    return "港聞"
 
 
 def extract_topics(items: list[dict[str, Any]], limit: int = 5) -> list[str]:
@@ -207,10 +200,10 @@ def extract_topics(items: list[dict[str, Any]], limit: int = 5) -> list[str]:
 def build_extractive_digest(items: list[dict[str, Any]]) -> str:
     top = items[:4]
     if not top:
-        return "今日暫無新增全球科技及財經重點新聞。"
+        return "本小時暫無新增香港重點新聞。"
     highlights = "；".join(item["title"] for item in top)
     sources = len({item.get("source", "") for item in items[:12] if item.get("source")})
-    return f"過去 24 小時共彙整來自 {sources} 個全球科技與財經來源的重點報道。焦點包括：{highlights}。"
+    return f"過去一小時共彙整來自 {sources} 個香港新聞來源的重點報道。焦點包括：{highlights}。"
 
 
 def load_existing_local(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -318,7 +311,7 @@ def fetch_recent_candidates(now_hkt: datetime, window_hours: int) -> list[dict[s
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Daily global tech and finance news Remote Agent helper")
+    parser = argparse.ArgumentParser(description="Hourly Hong Kong Chinese news Remote Agent helper")
     parser.add_argument("--output", default="news.json", help="Path to news.json")
     parser.add_argument("--window-hours", type=int, default=DEFAULT_WINDOW_HOURS, help="Primary lookback window in hours")
     parser.add_argument("--push-api", action="store_true", help="Read and push news.json directly via GitHub Contents REST API")
@@ -387,7 +380,7 @@ def main() -> int:
         return 0
 
     if args.push_api:
-        commit_msg = f"Update global tech and finance news {timestamp_str}"
+        commit_msg = f"Update Hong Kong Chinese news {timestamp_str}"
         push_via_github_api(args.repo, str(args.output).replace("\\", "/"), content_text, commit_msg, args.branch, sha)
     else:
         output_path.write_text(content_text, encoding="utf-8")
