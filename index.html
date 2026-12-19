@@ -1,30 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hourly Hong Kong Chinese News</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    article { border-bottom: 1px solid #ddd; padding: 1rem 0; }
-    .meta { color: #666; font-size: 0.9rem; }
-  </style>
+  <title>香港即時新聞 · HK Hourly Pulse</title>
+  <meta name="description" content="每小時由 Antigravity Remote Agent 執行 Markdown 指令自動整理、摘要並透過 GitHub REST API 更新的香港即時中文新聞" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1>Hourly Hong Kong Chinese News</h1>
-  <div id="feed">Loading...</div>
-  <script>
-    fetch('news.json?t=' + Date.now())
-      .then(r => r.json())
-      .then(items => {
-        document.getElementById('feed').innerHTML = items.map(i => `
-          <article>
-            <h2><a href="${i.url}" target="_blank" rel="noopener">${i.title}</a></h2>
-            <div class="meta">${i.date} · ${i.source}</div>
-            <p>${i.summary}</p>
-          </article>
-        `).join('') || '<p>No news yet.</p>';
-      });
-  </script>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Antigravity Remote Agent · 每小時自動更新 (HKT)</span>
+        </div>
+        <h1>香港即時新聞</h1>
+        <p class="subtitle">HK Hourly Pulse — AI 代理自動蒐集、去重、摘要並透過 GitHub API 發布</p>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="btn btn-secondary" type="button" title="重新載入最新新聞">
+          <span aria-hidden="true">↻</span> 重新整理
+        </button>
+        <button id="themeBtn" class="btn btn-icon" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+          ☾
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="status-bar" aria-label="更新狀態">
+      <div class="stat">
+        <span class="stat-label">最後更新</span>
+        <strong id="lastUpdated">載入中...</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">報道總數</span>
+        <strong id="totalCount">—</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">來源數目</span>
+        <strong id="sourceCount">—</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">摘要代理</span>
+        <strong id="agentMode">—</strong>
+      </div>
+    </section>
+
+    <section id="digestCard" class="digest-card" hidden>
+      <div class="digest-header">
+        <span class="digest-badge">本小時焦點摘要</span>
+        <span id="digestTime" class="digest-time"></span>
+      </div>
+      <p id="digestText" class="digest-text"></p>
+      <div id="digestTopics" class="topic-tags"></div>
+    </section>
+
+    <section class="controls" aria-label="篩選與搜尋">
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="搜尋標題、內容、分類或來源..."
+          aria-label="搜尋新聞"
+          autocomplete="off"
+        />
+      </div>
+      <div id="sourceFilters" class="filter-pills" role="group" aria-label="按來源篩選"></div>
+    </section>
+
+    <section id="newsFeed" class="news-feed" aria-live="polite">
+      <div class="loading-state">正在載入香港即時新聞...</div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        由 Antigravity Remote Agent 每小時執行 <code>UPDATE_HK_NEWS.md</code> 並透過 GitHub REST API 自動推送 ·
+        來源包括 RTHK、明報、Yahoo 香港新聞、香港政府新聞公報及 UNWIRE.HK
+      </p>
+      <p>
+        <a href="news.json" target="_blank" rel="noopener">查看原始 JSON</a>
+        ·
+        <a href="UPDATE_HK_NEWS.md" target="_blank" rel="noopener">查看代理指令</a>
+        ·
+        <a href="https://github.com/ThomasHongKong/ai-news" target="_blank" rel="noopener">GitHub 儲存庫</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
