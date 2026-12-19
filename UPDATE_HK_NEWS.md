@@ -1,10 +1,10 @@
-# Hourly Global Tech & Financial News Update Instructions (Remote Agent)
+# Daily Global Tech & Financial News Update Instructions (Remote Agent)
 
-This is the dedicated Markdown instruction file executed every hour by **Antigravity Automation** using a **Remote Agent** (no local PC required).
+This is the dedicated Markdown instruction file executed once daily by **Antigravity Automation** using a **Remote Agent** (no local PC required).
 
 ## Goal
 
-Collect recent **global technology and financial news** from the last 1–2 hours, produce concise Traditional Chinese summaries and an hourly executive digest, merge into `news.json` (keeping the latest 40 items), and push updates directly to **GitHub Pages** via the **GitHub Contents REST API**.
+Collect recent **global technology and financial news** from the last 24 hours, produce concise Traditional Chinese summaries and a daily executive digest, merge into `news.json` (keeping the latest 40 items), and push updates directly to **GitHub Pages** via the **GitHub Contents REST API**.
 
 ## Target Repository
 
@@ -30,7 +30,7 @@ Collect recent **global technology and financial news** from the last 1–2 hour
    - Support both the enriched schema (`{ updated_at, timezone, summarizer, digest, topics, items }`) and the legacy array format (`[...]`).
    - If the response is `404`, start with an empty item list and omit `sha` when creating the file.
 
-2. **Fetch recent global tech & financial RSS/Atom feeds (last 1–2 hours)**
+2. **Fetch recent global tech & financial RSS/Atom feeds (last 24 hours)**
    - **Global Finance (`財經`)**
      - CNBC Finance: `https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664`
      - CNBC Investing: `https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069`
@@ -61,7 +61,7 @@ Collect recent **global technology and financial news** from the last 1–2 hour
      - `updated_at`: current `"YYYY-MM-DD HH:MM"` (`Asia/Hong_Kong`)
      - `timezone`: `"Asia/Hong_Kong"`
      - `summarizer`: `"Antigravity Remote Agent"`
-     - `digest`: 2–3 sentence Traditional Chinese executive briefing of the past hour's top global tech & financial stories
+     - `digest`: 2–3 sentence Traditional Chinese executive briefing of the past 24 hours' top global tech & financial stories
      - `topics`: 3–5 concise Traditional Chinese topic tags
 
 5. **Merge, Sort, Trim & Validate**

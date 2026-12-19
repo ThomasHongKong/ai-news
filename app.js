@@ -168,7 +168,7 @@
   }
 
   async function loadNews() {
-    els.newsFeed.innerHTML = '<div class="loading-state">正在載入全球科技與財經即時新聞...</div>';
+    els.newsFeed.innerHTML = '<div class="loading-state">正在載入全球科技與財經每日新聞...</div>';
     try {
       const res = await fetch(`news.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

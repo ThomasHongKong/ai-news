@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>全球科技與財經即時新聞 · Global Tech &amp; Finance Pulse</title>
-  <meta name="description" content="每小時由 Antigravity Remote Agent 執行 Markdown 指令自動整理、摘要並透過 GitHub REST API 更新的全球科技與財經新聞" />
+  <title>全球科技與財經每日新聞 · Global Tech &amp; Finance Daily</title>
+  <meta name="description" content="每日由 Antigravity Remote Agent 執行 Markdown 指令自動整理、摘要並透過 GitHub REST API 更新的全球科技與財經新聞" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
@@ -19,10 +19,10 @@
       <div class="brand">
         <div class="eyebrow">
           <span class="live-dot" aria-hidden="true"></span>
-          <span>Antigravity Remote Agent · 每小時自動更新 (HKT)</span>
+          <span>Antigravity Remote Agent · 每日自動更新 (HKT)</span>
         </div>
-        <h1>全球科技與財經即時新聞</h1>
-        <p class="subtitle">Global Tech &amp; Finance Pulse — AI 代理自動蒐集、去重、摘要並透過 GitHub API 發布</p>
+        <h1>全球科技與財經每日新聞</h1>
+        <p class="subtitle">Global Tech &amp; Finance Daily — AI 代理自動蒐集、去重、摘要並透過 GitHub API 發布</p>
       </div>
       <div class="header-actions">
         <button id="refreshBtn" class="btn btn-secondary" type="button" title="重新載入最新新聞">
@@ -57,7 +57,7 @@
 
     <section id="digestCard" class="digest-card" hidden>
       <div class="digest-header">
-        <span class="digest-badge">本小時焦點摘要</span>
+        <span class="digest-badge">今日焦點摘要</span>
         <span id="digestTime" class="digest-time"></span>
       </div>
       <p id="digestText" class="digest-text"></p>
@@ -72,12 +72,12 @@
     </section>
 
     <section id="newsFeed" class="news-feed" aria-live="polite">
-      <div class="loading-state">正在載入全球科技與財經即時新聞...</div>
+      <div class="loading-state">正在載入全球科技與財經每日新聞...</div>
     </section>
 
     <footer class="site-footer">
       <p>
-        由 Antigravity Remote Agent 每小時執行 <code>UPDATE_HK_NEWS.md</code> 並透過 GitHub REST API 自動推送 ·
+        由 Antigravity Remote Agent 每日執行 <code>UPDATE_HK_NEWS.md</code> 並透過 GitHub REST API 自動推送 ·
         來源包括 CNBC Finance、CNBC Investing、MarketWatch、BBC Business、TechCrunch、The Verge、Ars Technica 及 Wired
       </p>
       <p>

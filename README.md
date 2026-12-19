@@ -1,6 +1,6 @@
-# 全球科技與財經即時新聞 · Global Tech & Finance Pulse
+# 全球科技與財經每日新聞 · Global Tech & Finance Daily
 
-An agent-based static website hosted on **GitHub Pages** that summarizes hourly **global technology and financial news** (in Traditional Chinese) and automatically pushes updates every hour via the **GitHub Contents REST API**.
+An agent-based static website hosted on **GitHub Pages** that summarizes daily **global technology and financial news** (in Traditional Chinese) and automatically pushes updates once a day via the **GitHub Contents REST API**.
 
 The entire workflow runs via **Antigravity Automation** using a **Remote Agent** (no local PC required) executing the dedicated Markdown instruction file [`UPDATE_HK_NEWS.md`](UPDATE_HK_NEWS.md).
 
@@ -21,13 +21,13 @@ The entire workflow runs via **Antigravity Automation** using a **Remote Agent**
 ## Architecture
 
 ```
-Antigravity Automation (Remote Agent · CRON_TZ=Asia/Hong_Kong 0 * * * *)
+Antigravity Automation (Remote Agent · Daily, e.g. CRON_TZ=Asia/Hong_Kong 0 8 * * *)
         │
         ▼ executes
 UPDATE_HK_NEWS.md                     ← Dedicated Markdown instruction file
         │
         ├── GET  /repos/ThomasHongKong/ai-news/contents/news.json
-        ├── Fetch 8 global tech & finance RSS feeds + clean + deduplicate + summarize
+        ├── Fetch 8 global tech & finance RSS feeds (last 24h) + clean + deduplicate + summarize
         └── PUT  /repos/ThomasHongKong/ai-news/contents/news.json
         │
         ▼ auto-deploys
@@ -38,7 +38,7 @@ GitHub Pages (`index.html`, `styles.css`, `app.js`, `news.json`)
 
 1. Commit and push these files to the `main` branch of `ThomasHongKong/ai-news`.
 2. In **Settings → Pages**, deploy from branch `main` / `/ (root)`.
-3. Ensure your Antigravity Remote Agent Automation executes `UPDATE_HK_NEWS.md` hourly (`CRON_TZ=Asia/Hong_Kong 0 * * * *`) with `GITHUB_TOKEN` (`Contents: Read and write`).
+3. Update your Antigravity Remote Agent Automation schedule from **hourly** to **daily** (e.g., `CRON_TZ=Asia/Hong_Kong 0 8 * * *`). It continues executing `UPDATE_HK_NEWS.md` with `GITHUB_TOKEN` (`Contents: Read and write`).
 
 ## Local Testing (Optional)
 

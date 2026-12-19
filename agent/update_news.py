@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency helper for the Hourly Hong Kong News Remote Agent.
+"""Zero-dependency helper for the Daily Global Tech & Finance News Remote Agent.
 
 Fetches Hong Kong Chinese RSS/Atom feeds, cleans HTML and broadcaster boilerplate,
 deduplicates against `news.json`, refreshes the hourly digest/topics, and pushes
@@ -28,8 +28,8 @@ HK_TZ = timezone(timedelta(hours=8))
 USER_AGENT = "HKHourlyPulseAgent/1.0 (+https://github.com/ThomasHongKong/ai-news)"
 MAX_ITEMS = 40
 MAX_NEW_PER_RUN = 12
-DEFAULT_WINDOW_HOURS = 2
-FALLBACK_WINDOW_HOURS = 12
+DEFAULT_WINDOW_HOURS = 24
+FALLBACK_WINDOW_HOURS = 48
 
 FEEDS: list[dict[str, str]] = [
     {
@@ -207,10 +207,10 @@ def extract_topics(items: list[dict[str, Any]], limit: int = 5) -> list[str]:
 def build_extractive_digest(items: list[dict[str, Any]]) -> str:
     top = items[:4]
     if not top:
-        return "本小時暫無新增全球科技及財經重點新聞。"
+        return "今日暫無新增全球科技及財經重點新聞。"
     highlights = "；".join(item["title"] for item in top)
     sources = len({item.get("source", "") for item in items[:12] if item.get("source")})
-    return f"過去一小時共彙整來自 {sources} 個全球科技與財經來源的重點報道。焦點包括：{highlights}。"
+    return f"過去 24 小時共彙整來自 {sources} 個全球科技與財經來源的重點報道。焦點包括：{highlights}。"
 
 
 def load_existing_local(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -318,7 +318,7 @@ def fetch_recent_candidates(now_hkt: datetime, window_hours: int) -> list[dict[s
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Hourly Hong Kong Chinese news Remote Agent helper")
+    parser = argparse.ArgumentParser(description="Daily global tech and finance news Remote Agent helper")
     parser.add_argument("--output", default="news.json", help="Path to news.json")
     parser.add_argument("--window-hours", type=int, default=DEFAULT_WINDOW_HOURS, help="Primary lookback window in hours")
     parser.add_argument("--push-api", action="store_true", help="Read and push news.json directly via GitHub Contents REST API")
