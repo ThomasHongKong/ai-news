@@ -1,16 +1,48 @@
 {
-  "updated_at": "2026-12-19 18:01",
+  "updated_at": "2026-12-19 19:04",
   "timezone": "Asia/Hong_Kong",
   "summarizer": "Antigravity Remote Agent",
-  "digest": "過去一小時共彙整來自 4 個香港新聞來源的重點報道。焦點包括：民政事務總署已開放18間臨時避寒中心；民政事務總署已開放臨時避寒中心；麥美娟稱特區政府重視愛國主義教育 培育愛國愛港下一代；​香港海關於機場檢獲約二百二十萬元懷疑可卡因（附圖）。",
+  "digest": "過去一小時共彙整來自 4 個香港新聞來源的重點報道。焦點包括：明年起議員提無立法效力議案須附初步調研成果；土木工程拓展署：啟德智慧綠色集體運輸系統有機制調整票價；AI 大數據年代「馬經」被取代？ FTF 藉 247paddock 推進人工智能賽馬分析；右軚 GXR 自動駕駛的士量產 文遠知行首批部署地包括香港及新加坡。",
   "topics": [
-    "警方",
     "天氣",
     "寒冷",
+    "警方",
     "政府",
     "教育"
   ],
   "items": [
+    {
+      "date": "2026-12-19 18:59",
+      "title": "明年起議員提無立法效力議案須附初步調研成果",
+      "summary": "明年起，議員提出無立法效力議案時需要附上初步調研成果及具體倡議。立法會主席李慧琼表示，不認為會影響議員提交議案的意欲。",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1882159-20261219.htm",
+      "source": "RTHK 即時本地新聞",
+      "category": "港聞"
+    },
+    {
+      "date": "2026-12-19 18:56",
+      "title": "土木工程拓展署：啟德智慧綠色集體運輸系統有機制調整票價",
+      "summary": "啟德智慧綠色集體運輸系統項目預計2031年通車，土木工程拓展署東拓展處處長梁中立表示，會有機制調整票價，將考慮通脹、系統維修費用及市民承擔能力等因素。運輸及物流局局長陳美寶表示，洪水橋／厦村新發展區的智慧綠色集體運輸系統中，第一期洪水橋西線系統已經招標，同樣目標2031年通車。",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1882153-20261219.htm",
+      "source": "RTHK 即時本地新聞",
+      "category": "港聞"
+    },
+    {
+      "date": "2026-12-19 18:00",
+      "title": "AI 大數據年代「馬經」被取代？ FTF 藉 247paddock 推進人工智能賽馬分析",
+      "summary": "今時今日大型語言模型（LLM）已逐步由通用走向垂直應用，不少科技團隊開始尋找數據結構完整、即時性高的場景進行技 […]",
+      "url": "https://unwire.hk/2026/12/19/247paddock/ai/?utm_source=rss&utm_medium=rss&utm_campaign=247paddock",
+      "source": "UNWIRE.HK",
+      "category": "科技"
+    },
+    {
+      "date": "2026-12-19 17:43",
+      "title": "右軚 GXR 自動駕駛的士量產 文遠知行首批部署地包括香港及新加坡",
+      "summary": "文遠知行（WeRide）宣布，首輛工廠前裝量產的右軚版 Robotaxi（自動駕駛的士）GXR 已正式下線，會 […]",
+      "url": "https://unwire.hk/2026/12/19/weride-gxr-robotaxi-hong-kong-singapore/life-tech/auto/?utm_source=rss&utm_medium=rss&utm_campaign=weride-gxr-robotaxi-hong-kong-singapore",
+      "source": "UNWIRE.HK",
+      "category": "科技"
+    },
     {
       "date": "2026-12-19 17:35",
       "title": "民政事務總署已開放18間臨時避寒中心",
