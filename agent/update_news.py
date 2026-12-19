@@ -32,18 +32,30 @@ DEFAULT_WINDOW_HOURS = 2
 FALLBACK_WINDOW_HOURS = 12
 
 FEEDS: list[dict[str, str]] = [
-    {"source": "RTHK 即時本地新聞", "category": "港聞", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"},
-    {"source": "RTHK 即時財經新聞", "category": "財經", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml"},
-    {"source": "Google 新聞香港頭條", "category": "港聞", "url": "https://news.google.com/rss?hl=zh-HK&gl=HK&ceid=HK:zh-Hant"},
-    {"source": "Google 新聞香港財經", "category": "財經", "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-HK&gl=HK&ceid=HK:zh-Hant"},
     {
-        "source": "Yahoo 香港新聞",
-        "category": "港聞",
-        "url": "https://hk.news.yahoo.com/rss/hong-kong",
-        "tz_fix": "yahoo_utc_as_hkt",
+        "source": "CNBC Finance",
+        "category": "財經",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
     },
-    {"source": "香港政府新聞公報", "category": "政務", "url": "https://www.info.gov.hk/gia/rss/general_zh.xml"},
-    {"source": "UNWIRE.HK", "category": "科技", "url": "https://feeds.feedburner.com/unwirelife/"},
+    {
+        "source": "CNBC Investing",
+        "category": "財經",
+        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
+    },
+    {
+        "source": "MarketWatch",
+        "category": "財經",
+        "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
+    },
+    {
+        "source": "BBC Business",
+        "category": "財經",
+        "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    },
+    {"source": "TechCrunch", "category": "科技", "url": "https://techcrunch.com/feed/"},
+    {"source": "The Verge", "category": "科技", "url": "https://www.theverge.com/rss/index.xml"},
+    {"source": "Ars Technica", "category": "科技", "url": "https://feeds.arstechnica.com/arstechnica/index"},
+    {"source": "Wired", "category": "科技", "url": "https://www.wired.com/feed/rss"},
 ]
 
 BOILERPLATE_PATTERNS = [
@@ -55,11 +67,11 @@ BOILERPLATE_PATTERNS = [
 ]
 
 TOPIC_KEYWORDS = [
-    "天氣", "寒冷", "天文台", "醫管局", "醫院", "衞生署", "私隱", "數據", "科研",
-    "長者", "社署", "勞工處", "交通", "港鐵", "股市", "恒指", "樓市", "經濟",
-    "財經", "財政", "政府", "立法會", "警方", "防火", "消防", "教育", "人工智能",
-    "AI", "科技", "數碼", "Cyberport", "HKSTP", "大灣區", "旅遊", "消費", "航空",
-    "機場", "就業", "通脹", "利率",
+    "AI", "人工智能", "OpenAI", "Google", "Apple", "Microsoft", "Meta", "Amazon",
+    "Nvidia", "Tesla", "半導體", "晶片", "科技", "雲端", "網絡安全", "Crypto",
+    "比特幣", "加密貨幣", "美股", "納指", "標普", "道指", "股市", "聯儲局", "Fed",
+    "減息", "加息", "通脹", "債市", "原油", "黃金", "匯率", "美元", "財報",
+    "併購", "IPO", "經濟", "關稅", "貿易",
 ]
 
 
@@ -177,13 +189,9 @@ def normalize_title(title: str) -> str:
 
 
 def infer_category(source: str) -> str:
-    if any(k in source for k in ("財經", "經濟", "Finance")):
+    if any(k in source.upper() for k in ("CNBC", "MARKETWATCH", "BBC", "FINANCE", "財經", "經濟")):
         return "財經"
-    if any(k in source for k in ("政府", "新聞公報")):
-        return "政務"
-    if any(k in source.upper() for k in ("UNWIRE", "TECH", "科技")):
-        return "科技"
-    return "港聞"
+    return "科技"
 
 
 def extract_topics(items: list[dict[str, Any]], limit: int = 5) -> list[str]:
@@ -199,10 +207,10 @@ def extract_topics(items: list[dict[str, Any]], limit: int = 5) -> list[str]:
 def build_extractive_digest(items: list[dict[str, Any]]) -> str:
     top = items[:4]
     if not top:
-        return "本小時暫無新增香港重點新聞。"
+        return "本小時暫無新增全球科技及財經重點新聞。"
     highlights = "；".join(item["title"] for item in top)
     sources = len({item.get("source", "") for item in items[:12] if item.get("source")})
-    return f"過去一小時共彙整來自 {sources} 個香港新聞來源的重點報道。焦點包括：{highlights}。"
+    return f"過去一小時共彙整來自 {sources} 個全球科技與財經來源的重點報道。焦點包括：{highlights}。"
 
 
 def load_existing_local(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -379,7 +387,7 @@ def main() -> int:
         return 0
 
     if args.push_api:
-        commit_msg = f"Update Hong Kong Chinese news {timestamp_str}"
+        commit_msg = f"Update global tech and finance news {timestamp_str}"
         push_via_github_api(args.repo, str(args.output).replace("\\", "/"), content_text, commit_msg, args.branch, sha)
     else:
         output_path.write_text(content_text, encoding="utf-8")

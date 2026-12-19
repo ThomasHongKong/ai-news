@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>香港即時新聞 · HK Hourly Pulse</title>
-  <meta name="description" content="每小時由 Antigravity Remote Agent 執行 Markdown 指令自動整理、摘要並透過 GitHub REST API 更新的香港即時中文新聞" />
+  <title>全球科技與財經即時新聞 · Global Tech &amp; Finance Pulse</title>
+  <meta name="description" content="每小時由 Antigravity Remote Agent 執行 Markdown 指令自動整理、摘要並透過 GitHub REST API 更新的全球科技與財經新聞" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <header class="site-header">
     <div class="container header-inner">
@@ -18,8 +21,8 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span>Antigravity Remote Agent · 每小時自動更新 (HKT)</span>
         </div>
-        <h1>香港即時新聞</h1>
-        <p class="subtitle">HK Hourly Pulse — AI 代理自動蒐集、去重、摘要並透過 GitHub API 發布</p>
+        <h1>全球科技與財經即時新聞</h1>
+        <p class="subtitle">Global Tech &amp; Finance Pulse — AI 代理自動蒐集、去重、摘要並透過 GitHub API 發布</p>
       </div>
       <div class="header-actions">
         <button id="refreshBtn" class="btn btn-secondary" type="button" title="重新載入最新新聞">
@@ -63,25 +66,19 @@
 
     <section class="controls" aria-label="篩選與搜尋">
       <div class="search-wrap">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="搜尋標題、內容、分類或來源..."
-          aria-label="搜尋新聞"
-          autocomplete="off"
-        />
+        <input id="searchInput" type="search" placeholder="搜尋標題、內容、分類或來源..." aria-label="搜尋新聞" autocomplete="off" />
       </div>
       <div id="sourceFilters" class="filter-pills" role="group" aria-label="按來源篩選"></div>
     </section>
 
     <section id="newsFeed" class="news-feed" aria-live="polite">
-      <div class="loading-state">正在載入香港即時新聞...</div>
+      <div class="loading-state">正在載入全球科技與財經即時新聞...</div>
     </section>
 
     <footer class="site-footer">
       <p>
         由 Antigravity Remote Agent 每小時執行 <code>UPDATE_HK_NEWS.md</code> 並透過 GitHub REST API 自動推送 ·
-        來源包括 RTHK、Google 新聞香港、Yahoo 香港新聞、香港政府新聞公報及 UNWIRE.HK
+        來源包括 CNBC Finance、CNBC Investing、MarketWatch、BBC Business、TechCrunch、The Verge、Ars Technica 及 Wired
       </p>
       <p>
         <a href="news.json" target="_blank" rel="noopener">查看原始 JSON</a>
@@ -95,4 +92,5 @@
 
   <script src="app.js" defer></script>
 </body>
+
 </html>
