@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-19 11:00",
+    "title": "行政長官前赴北京述職",
+    "summary": "​行政長官李家超將於明日（十二月二十日）至十二月二十二日到北京述職，向國家領導人匯報香港各方面的最新情況。行政長官辦公室主任葉文娟將會隨行。",
+    "url": "https://www.info.gov.hk/gia/general/202612/19/P2026121900236.htm",
+    "source": "香港政府新聞公報"
+  },
+  {
+    "date": "2026-12-19 10:59",
+    "title": "港鐵今天起加強東鐵綫港島綫班次　平安夜除夕大部份路綫通宵行駛",
+    "summary": "港鐵今天起至明年一月三日，將加強東鐵綫及港島綫列車班次，並於冬至、平安夜及除夕的下午逐步加密八條本地鐵路綫的班次。平安夜及除夕當晚，大部分鐵路綫及部分輕鐵綫會通宵行駛。",
+    "url": "https://news.rthk.hk/rthk/ch/component/k2/1882135-20261219.htm",
+    "source": "RTHK 即時本地新聞"
+  },
+  {
+    "date": "2026-12-19 10:49",
+    "title": "兒童醫院女童疑被錯餵配方奶　院方初步調查職員未有核對病人資料",
+    "summary": "一名有自身疾病、在兒童醫院深切治療部留醫的3歲女童，前晚被錯誤注輸另一病童的配方奶，經詳細臨床檢查及抽血化驗，結果並無異常，現時情況穩定，並無任何不良臨床徵狀。院方回覆查詢說，女童當晚11時許經胃造口以儀器注輸配方奶，大約兩小時後，病房職員發現為女童注輸的配方奶屬於另一名女童，因此即時抽走她胃內的殘餘奶液。",
+    "url": "https://news.rthk.hk/rthk/ch/component/k2/1882134-20261219.htm",
+    "source": "RTHK 即時本地新聞"
+  },
+  {
+    "date": "2026-12-19 10:46",
+    "title": "李慧琼：某些政策政府無向議員「摸底」　冀行政立法更好良性互動",
+    "summary": "第八屆立法會的首個會期共舉行33次會議，審議時間超過320小時，通過18項政府法案。立法會主席李慧琼出席一個電台節目時形容，行政立法關係普遍而言是暢順良好，她又解釋為何政府的法例全部都獲立法會通過，是因為政府提交條例草案前，一般會先向議員「摸底」諮詢，政府亦不會提出大多數議員不接納的法例。",
+    "url": "https://news.rthk.hk/rthk/ch/component/k2/1882132-20261219.htm",
+    "source": "RTHK 即時本地新聞"
+  },
+  {
+    "date": "2026-12-19 10:38",
+    "title": "eClass：昨早起分批恢復全港學校系統服務　今日仍持續進行",
+    "summary": "校園綜合網上平台eClass遭受網絡攻擊，大約50間學校受影響。平台表示，自昨天早上9時起已開始陸續分批恢復全港學校eClass系統服務，相關工作今日仍持續進行。",
+    "url": "https://news.rthk.hk/rthk/ch/component/k2/1882129-20261219.htm",
+    "source": "RTHK 即時本地新聞"
+  },
+  {
+    "date": "2026-12-19 10:36",
+    "title": "政府擬修例收緊狗隻管束措施等　黎堅明：冀做到人寵共融",
+    "summary": "政府建議修例，收緊狗隻管束措施及打擊殘酷對待動物，提高多項最高罰則。漁農自然護理署署長黎堅明表示，目標是做到人寵共融，而前提是人及動物都覺得安全。",
+    "url": "https://news.rthk.hk/rthk/ch/component/k2/1882128-20261219.htm",
+    "source": "RTHK 即時本地新聞"
+  },
+  {
+    "date": "2026-12-19 10:23",
+    "title": "陳美寶稱洪水橋已建好低空經濟展示區　屬「北都速度」最佳示範",
+    "summary": "政府昨日就洪水橋／厦村新發展區智慧綠色集體運輸系統第一期洪水橋西線的系統採購及營運合約公開招標。運輸及物流局局長陳美寶說，土木工程拓展署已於今年4月就洪水橋西線（第一階段）的擬議道路工程合約展開同步招標。",
+    "url": "https://news.rthk.hk/rthk/ch/component/k2/1882127-20261219.htm",
+    "source": "RTHK 即時本地新聞"
+  },
+  {
+    "date": "2026-12-19 10:04",
+    "title": "銀線灣泳灘及清水灣第二灣泳灘懸掛紅旗",
+    "summary": "電台及電視台當值宣布員注意：請盡快播出下列特別報告：",
+    "url": "https://www.info.gov.hk/gia/general/202612/19/P2026121900214.htm",
+    "source": "香港政府新聞公報"
+  },
+  {
     "date": "2026-12-18",
     "title": "AI Engineer (LLM) — FCC Analytics",
     "summary": "FCC Analytics is seeking an AI Engineer (LLM) based in Hong Kong Science Park (HKSTP) to develop AI-powered end-to-end anti-money laundering (AML) and RegTech solutions. The role involves designing and implementing LLM applications and machine learning pipelines for financial compliance.",
