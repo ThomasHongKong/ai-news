@@ -1,16 +1,48 @@
 {
-  "updated_at": "2026-12-19 16:34",
+  "updated_at": "2026-12-19 17:18",
   "timezone": "Asia/Hong_Kong",
   "summarizer": "Antigravity Remote Agent",
-  "digest": "過去一小時共彙整來自 4 個香港新聞來源的重點報道。焦點包括：14歲少女懷疑於馬鞍山失蹤 警方呼籲提供消息；警方呼籲市民提供馬鞍山失蹤女童消息（附圖）；傳承啓智 孫中山先生誕辰160周年」親子問答比賽頒獎禮今日舉行（附圖）；陳國基：建和諧共融社會及推動青年發展成長一直是政府施政重點。",
+  "digest": "過去一小時共彙整來自 3 個香港新聞來源的重點報道。焦點包括：​香港海關於機場檢獲約二百二十萬元懷疑可卡因（附圖）；天文台：冷鋒已橫過廣東沿岸 本港下午氣溫普遍較昨日低5至7度；民安隊少年團第157屆少年團員結業會操；日本FamilyMart影印App遭入侵 36萬件印刷資料疑外洩。",
   "topics": [
     "警方",
-    "消防",
-    "教育",
     "政府",
-    "消費"
+    "消防",
+    "機場",
+    "天氣"
   ],
   "items": [
+    {
+      "date": "2026-12-19 17:15",
+      "title": "​香港海關於機場檢獲約二百二十萬元懷疑可卡因（附圖）",
+      "summary": "香港海關昨日（十二月十八日）在香港國際機場偵破一宗行李藏毒的販毒案件，檢獲約三點二公斤懷疑可卡因，估計市值約二百二十萬元。一名四十三歲日本籍男旅客昨日從巴西福塔雷薩經西班牙馬德里飛抵本港。",
+      "url": "https://www.info.gov.hk/gia/general/202612/19/P2026121900493.htm",
+      "source": "香港政府新聞公報",
+      "category": "政務"
+    },
+    {
+      "date": "2026-12-19 16:43",
+      "title": "天文台：冷鋒已橫過廣東沿岸 本港下午氣溫普遍較昨日低5至7度",
+      "summary": "寒冷天氣警告及強烈季候風信號現正生效。天文台表示，一道冷鋒已橫過廣東沿岸，與其相關的強烈冬季季候風及雲雨帶正影響該區。",
+      "url": "https://news.rthk.hk/rthk/ch/component/k2/1882152-20261219.htm",
+      "source": "RTHK 即時本地新聞",
+      "category": "港聞"
+    },
+    {
+      "date": "2026-12-19 16:33",
+      "title": "民安隊少年團第157屆少年團員結業會操",
+      "summary": "​民眾安全服務隊（民安隊）少年團今日（十二月十九日）在民安隊總部舉行第157屆少年團員結業會操，超過200名少年團員參與會操，並邀得保安局政府保安事務主任陳憲鈞擔任檢閱官。陳憲鈞在致辭時祝賀所有完成訓練的新團員，並指出保安局及轄下各紀律部隊和輔助部隊一直不遺餘力推動青年發展，積極響應《青年發展藍圖》並配合《香港特別行…",
+      "url": "https://www.info.gov.hk/gia/general/202612/19/P2026121800485.htm",
+      "source": "香港政府新聞公報",
+      "category": "政務"
+    },
+    {
+      "date": "2026-12-19 16:20",
+      "title": "日本FamilyMart影印App遭入侵 36萬件印刷資料疑外洩",
+      "summary": "日本 FamilyMart（全家便利店）周四（18 日）公布，店內多功能影印機的手機列印服務「Famima N […]",
+      "url": "https://unwire.hk/2026/12/19/japan-familymart-network-print-app-data-leak/tech-secure/?utm_source=rss&utm_medium=rss&utm_campaign=japan-familymart-network-print-app-data-leak",
+      "source": "UNWIRE.HK",
+      "category": "科技"
+    },
     {
       "date": "2026-12-19 16:11",
       "title": "14歲少女懷疑於馬鞍山失蹤 警方呼籲提供消息",
@@ -34,6 +66,14 @@
       "url": "https://www.info.gov.hk/gia/general/202612/19/P2026121900216.htm",
       "source": "香港政府新聞公報",
       "category": "政務"
+    },
+    {
+      "date": "2026-12-19 15:56",
+      "title": "Excel變遊戲機 瑪利歐賽車等24款遊戲搬入試算表",
+      "summary": "Excel 平日用來計算、統計和整理資料，但在開發者「Just a Spreadsheet」手上，試算表亦可以 […]",
+      "url": "https://unwire.hk/2026/12/19/excel-mario-kart-spreadsheet-game-free-demo/software/?utm_source=rss&utm_medium=rss&utm_campaign=excel-mario-kart-spreadsheet-game-free-demo",
+      "source": "UNWIRE.HK",
+      "category": "科技"
     },
     {
       "date": "2026-12-19 15:36",
