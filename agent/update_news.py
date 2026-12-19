@@ -34,9 +34,14 @@ FALLBACK_WINDOW_HOURS = 12
 FEEDS: list[dict[str, str]] = [
     {"source": "RTHK 即時本地新聞", "category": "港聞", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"},
     {"source": "RTHK 即時財經新聞", "category": "財經", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml"},
-    {"source": "明報即時港聞", "category": "港聞", "url": "https://news.mingpao.com/rss/ins/s00001.xml"},
-    {"source": "明報即時經濟", "category": "財經", "url": "https://news.mingpao.com/rss/ins/s00002.xml"},
-    {"source": "Yahoo 香港新聞", "category": "港聞", "url": "https://hk.news.yahoo.com/rss/hong-kong"},
+    {"source": "Google 新聞香港頭條", "category": "港聞", "url": "https://news.google.com/rss?hl=zh-HK&gl=HK&ceid=HK:zh-Hant"},
+    {"source": "Google 新聞香港財經", "category": "財經", "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-HK&gl=HK&ceid=HK:zh-Hant"},
+    {
+        "source": "Yahoo 香港新聞",
+        "category": "港聞",
+        "url": "https://hk.news.yahoo.com/rss/hong-kong",
+        "tz_fix": "yahoo_utc_as_hkt",
+    },
     {"source": "香港政府新聞公報", "category": "政務", "url": "https://www.info.gov.hk/gia/rss/general_zh.xml"},
     {"source": "UNWIRE.HK", "category": "科技", "url": "https://feeds.feedburner.com/unwirelife/"},
 ]
@@ -99,10 +104,13 @@ def truncate_sentences(text: str, max_sentences: int = 2, max_chars: int = 160) 
     return summary
 
 
-def parse_pub_date(raw: str | None) -> datetime | None:
+def parse_pub_date(raw: str | None, tz_fix: str | None = None) -> datetime | None:
     if not raw:
         return None
     raw = raw.strip()
+    if tz_fix == "yahoo_utc_as_hkt":
+        # Yahoo HK RSS emits UTC clock times mislabeled with +0800; interpret as UTC.
+        raw = re.sub(r"\s*[+-]0800\s*$", " +0000", raw)
     try:
         dt = email.utils.parsedate_to_datetime(raw)
         if dt.tzinfo is None:
@@ -114,7 +122,7 @@ def parse_pub_date(raw: str | None) -> datetime | None:
         try:
             dt = datetime.strptime(raw.replace("Z", "+0000"), fmt)
             if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=HK_TZ)
+                dt = dt.replace(tzinfo=timezone.utc if tz_fix == "yahoo_utc_as_hkt" else HK_TZ)
             return dt.astimezone(HK_TZ)
         except Exception:
             continue
@@ -145,7 +153,7 @@ def parse_feed(xml_bytes: bytes, feed_meta: dict[str, str]) -> list[dict[str, An
                 pub_raw = ctext
         if not title or not link:
             continue
-        dt = parse_pub_date(pub_raw)
+        dt = parse_pub_date(pub_raw, tz_fix=feed_meta.get("tz_fix"))
         items.append(
             {
                 "dt": dt,

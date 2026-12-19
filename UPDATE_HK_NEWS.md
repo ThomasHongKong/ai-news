@@ -33,11 +33,13 @@ Collect recent Hong Kong Chinese news from the last 1–2 hours, produce concise
 2. **Fetch recent Hong Kong Chinese RSS/Atom feeds (last 1–2 hours)**
    - RTHK 即時本地新聞 (`港聞`): `https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml`
    - RTHK 即時財經新聞 (`財經`): `https://rthk.hk/rthk/news/rss/c_expressnews_cfinance.xml`
-   - 明報即時港聞 (`港聞`): `https://news.mingpao.com/rss/ins/s00001.xml`
-   - 明報即時經濟 (`財經`): `https://news.mingpao.com/rss/ins/s00002.xml`
+   - Google 新聞香港頭條 (`港聞`): `https://news.google.com/rss?hl=zh-HK&gl=HK&ceid=HK:zh-Hant`
+   - Google 新聞香港財經 (`財經`): `https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-HK&gl=HK&ceid=HK:zh-Hant`
    - Yahoo 香港新聞 (`港聞`): `https://hk.news.yahoo.com/rss/hong-kong`
    - 香港政府新聞公報 (`政務`): `https://www.info.gov.hk/gia/rss/general_zh.xml`
    - UNWIRE.HK (`科技`): `https://feeds.feedburner.com/unwirelife/`
+
+   > **Timestamp Note (`Yahoo 香港新聞`)**: Yahoo HK RSS `pubDate` values emit UTC clock times mislabeled with `+0800`. Treat the clock time as UTC and convert to `Asia/Hong_Kong` (`+8h`), or cross-check against each article's `datePublished` UTC timestamp before filtering by recency or writing `date`.
 
 3. **Clean & Deduplicate**
    - Strip HTML tags, decode HTML entities (e.g., `&mdash;`, `&nbsp;`), and remove broadcaster boilerplate (e.g., `電台及電視台當值宣布員注意`, `請立即播出下列特別報告`).
