@@ -1,8 +1,47 @@
 {
-  "updated_at": "",
+  "updated_at": "2026-12-19 15:07",
   "timezone": "Asia/Hong_Kong",
   "summarizer": "Antigravity Remote Agent",
-  "digest": "",
-  "topics": [],
-  "items": []
+  "digest": "過去兩小時香港焦點集中於跨境消費安全及本地社區消息。粵港澳三地消委會聯合提醒市民，跨境選購家電及住宅式氣體用具須留意香港插頭規格、「GU」認證及地域保修限制，而 TP-Link 美國公司亦宣布更名為 Arqorem Inc. 並保留現有產品品牌。本地消息方面，屯門山景邨發生疑涉嬰兒暖墊火警並疏散約百人，另旺角街頭有情侶疑亂拋垃圾遭途人勸喻而引發爭執。",
+  "topics": [
+    "跨境消費",
+    "電器安全",
+    "網絡科技",
+    "屯門火警",
+    "本地社區"
+  ],
+  "items": [
+    {
+      "date": "2026-12-19 14:10",
+      "title": "粵港澳消委會聯合提示 跨境買家電氣體爐認清認證保修",
+      "summary": "粵港澳三地消委會聯合發出消費提示，指出跨境網購或攜帶家電及住宅式氣體用具須留意三地安全標準差異，獲內地 CCC 認證不等於符合香港法例，本港電器一般須使用符合 BS 1363 標準的三方腳插頭。當局並提醒，未經機電工程署批准並附有「GU」標誌的住宅式氣體用具不可帶入或於香港使用，市民購買前亦應核實是否支援跨境聯保。",
+      "url": "https://unwire.hk/2026/12/19/cross-border-appliance-shopping-hong-kong-ccc-gu/shop_guide/?utm_source=rss&utm_medium=rss&utm_campaign=cross-border-appliance-shopping-hong-kong-ccc-gu",
+      "source": "UNWIRE.HK",
+      "category": "科技"
+    },
+    {
+      "date": "2026-12-19 13:56",
+      "title": "TP-Link美國公司改名Arqorem Archer及Deco品牌保留",
+      "summary": "總部設於美國加州爾灣的 TP-Link Systems Inc. 宣布更名為 Arqorem Inc.，以釐清其與中國 TP-LINK Technologies 的獨立企業主體，惟 TP-Link、Archer、Deco、Tapo、Omada 及 Aginet 等產品品牌及現有支援服務均維持不變。該公司同時重申將投資 10 億美元於美國研發、本土製造設施及供應鏈建設。",
+      "url": "https://unwire.hk/2026/12/19/tp-link-systems-arqorem-archer-deco-rebrand/wireless-home/routers/?utm_source=rss&utm_medium=rss&utm_campaign=tp-link-systems-arqorem-archer-deco-rebrand",
+      "source": "UNWIRE.HK",
+      "category": "科技"
+    },
+    {
+      "date": "2026-12-19 13:33",
+      "title": "屯門山景邨單位起火 疏散100人",
+      "summary": "屯門山景邨景富樓低座一個單位今早約 7 時半發生火警，消防員到場升雲梯協助救援並於約 20 分鐘後將火救熄，現場疏散約 100 名住客，一名男子逃生時擦傷腳部但毋須送院。警方及消防初步調查懷疑火警涉及嬰兒暖墊。",
+      "url": "https://hk.news.yahoo.com/%E5%B1%AF%E9%96%80%E5%B1%B1%E6%99%AF%E9%82%A8%E5%96%AE%E4%BD%8D%E8%B5%B7%E7%81%AB-%E7%96%8F%E6%95%A3100%E4%BA%BA-053304660.html",
+      "source": "Yahoo 香港新聞",
+      "category": "港聞"
+    },
+    {
+      "date": "2026-12-19 13:11",
+      "title": "旺角情侶疑亂拋垃圾 遛狗男勸喻掀罵戰 金髮男抱打不平",
+      "summary": "網上流傳影片顯示，一對年輕情侶昨晚在旺角西洋菜南街懷疑隨地亂拋紙巾，遭一名帶狗散步的男子上前勸喻執回時反駁爆粗並引發罵戰。期間另一名途經的金髮男子亦加入指責該對情侶，雙方爭執後情侶最終離去。",
+      "url": "https://hk.news.yahoo.com/%E6%97%BA%E8%A7%92%E6%83%85%E4%BE%B6%E7%96%91%E4%BA%82%E6%8B%8B%E5%9E%83%E5%9C%BE-%E9%81%9B%E7%8B%97%E7%94%B7%E5%8B%B8%E5%96%BB%E6%8E%80%E7%BD%B5%E6%88%B0-%E9%87%91%E9%AB%AE%E7%94%B7%E6%8A%B1%E6%89%93%E4%B8%8D%E5%B9%B3-%E6%9C%89%E7%89%87-051147696.html",
+      "source": "Yahoo 香港新聞",
+      "category": "港聞"
+    }
+  ]
 }
